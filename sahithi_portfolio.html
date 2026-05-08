@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Bathini Sahithi – AI & Data Science</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0c0c0f;--surface:#13131a;--card:#1c1c26;--lift:#23232f;
+  --gold:#c9a96e;--gold2:#e8d5b0;--gold-dim:rgba(201,169,110,0.15);
+  --text:#f0ece4;--muted:#8a8578;--soft:#c4bdb2;
+  --teal:#5fa8a0;--rose:#c97b7b;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--text);font-size:15px;line-height:1.7}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.9rem 3rem;
+  background:rgba(12,12,15,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(201,169,110,.12);
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--gold);letter-spacing:.06em}
+.logo em{font-style:italic;color:var(--gold2)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* ── HERO ── */
+#hero{
+  min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+  padding:6rem 3rem 4rem;position:relative;overflow:hidden;
+  border-bottom:1px solid rgba(201,169,110,.1);
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 40%,rgba(201,169,110,.06) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%,rgba(95,168,160,.05) 0%,transparent 60%);
+}
+.hero-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;font-weight:500}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,6.5vw,5.5rem);font-weight:300;line-height:1.05;
+  margin-bottom:.6rem;color:var(--text);
+}
+.hero-name strong{font-weight:600;color:var(--gold)}
+.hero-role{font-size:1rem;color:var(--muted);font-weight:300;margin-bottom:.5rem;letter-spacing:.03em}
+.hero-loc{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-bottom:2rem}
+.hero-loc span{color:var(--soft)}
+.hero-desc{max-width:560px;color:var(--soft);font-weight:300;line-height:1.9;margin-bottom:2.5rem;font-size:14.5px}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:.7rem 1.8rem;border:1px solid var(--gold);
+  color:var(--gold);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+  transition:all .25s;
+}
+.btn-primary:hover{background:var(--gold);color:var(--ink)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:.7rem 1.8rem;border:1px solid rgba(201,169,110,.25);
+  color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+  transition:all .25s;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-cgpa{
+  position:absolute;right:3rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  padding:1.5rem 1.25rem;border:1px solid rgba(201,169,110,.18);background:var(--gold-dim);
+}
+.hero-cgpa-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold);font-weight:600;line-height:1}
+.hero-cgpa-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+/* ── SECTIONS ── */
+section{padding:5rem 3rem;border-bottom:1px solid rgba(201,169,110,.08)}
+.sec-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;font-weight:500}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:300;margin-bottom:2.8rem;color:var(--text)}
+.sec-title em{font-style:italic;color:var(--gold)}
+
+/* ── ABOUT / EDUCATION ── */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:start}
+.about-bio{color:var(--soft);font-weight:300;line-height:1.9;font-size:14.5px;margin-bottom:2rem}
+.badge-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.badge{
+  font-size:11px;padding:4px 12px;
+  background:var(--gold-dim);border:1px solid rgba(201,169,110,.25);
+  color:var(--gold2);letter-spacing:.04em;
+}
+.edu-card{
+  background:var(--card);border:1px solid rgba(201,169,110,.12);
+  padding:1.25rem 1.5rem;margin-bottom:1rem;position:relative;
+}
+.edu-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);opacity:.5}
+.edu-degree{font-size:14px;font-weight:500;color:var(--text);margin-bottom:.2rem}
+.edu-school{font-size:13px;color:var(--gold);margin-bottom:.2rem}
+.edu-meta{font-size:12px;color:var(--muted)}
+.edu-gpa{
+  position:absolute;right:1.25rem;top:1.25rem;
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);font-weight:600;
+}
+
+/* ── PROJECTS ── */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.proj-card{
+  background:var(--card);border:1px solid rgba(201,169,110,.1);
+  padding:1.6rem;position:relative;overflow:hidden;
+  transition:border-color .25s,transform .25s;cursor:default;
+}
+.proj-card:hover{border-color:rgba(201,169,110,.35);transform:translateY(-3px)}
+.proj-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--gold),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.proj-card:hover::after{opacity:1}
+.proj-tag{
+  display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--teal);border:1px solid rgba(95,168,160,.3);padding:3px 10px;margin-bottom:1rem;
+}
+.proj-tag.rose{color:var(--rose);border-color:rgba(201,123,123,.3)}
+.proj-tag.gold{color:var(--gold);border-color:rgba(201,169,110,.3)}
+.proj-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;margin-bottom:.5rem;color:var(--text);font-weight:400}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:1.1rem}
+.tech-row{display:flex;flex-wrap:wrap;gap:5px}
+.tech{font-size:10.5px;padding:3px 9px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--soft)}
+
+/* ── SKILLS ── */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.skill-group{}
+.skill-group-title{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.9rem;padding-bottom:.4rem;
+  border-bottom:1px solid rgba(201,169,110,.18);
+}
+.skill-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.35rem 0;font-size:13px;color:var(--soft);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.bar-wrap{width:72px;height:2px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar{height:100%;background:var(--gold)}
+
+/* ── ACHIEVEMENTS ── */
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.ach-card{
+  background:var(--card);border:1px solid rgba(201,169,110,.1);
+  padding:1.1rem 1.25rem;display:flex;align-items:flex-start;gap:.9rem;
+}
+.ach-icon{
+  width:34px;height:34px;flex-shrink:0;
+  background:var(--gold-dim);border:1px solid rgba(201,169,110,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:var(--gold);
+}
+.ach-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:.15rem}
+.ach-sub{font-size:12px;color:var(--muted)}
+
+/* ── CERTS ── */
+.cert-list{display:flex;flex-direction:column;gap:.75rem}
+.cert-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:.9rem 1.2rem;
+  background:var(--card);border:1px solid rgba(201,169,110,.1);
+  transition:border-color .2s;
+}
+.cert-item:hover{border-color:rgba(201,169,110,.3)}
+.cert-dot{width:6px;height:6px;background:var(--gold);flex-shrink:0}
+.cert-name{font-size:13px;color:var(--soft);flex:1}
+.cert-issuer{font-size:12px;color:var(--gold);font-weight:500}
+
+/* ── CONTACT ── */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-intro{color:var(--soft);font-weight:300;line-height:1.9;font-size:14.5px;margin-bottom:2rem}
+.social-list{display:flex;flex-direction:column;gap:.75rem}
+.social-item{
+  display:flex;align-items:center;gap:.9rem;
+  padding:.9rem 1.2rem;border:1px solid rgba(201,169,110,.12);
+  color:var(--text);text-decoration:none;transition:all .2s;
+}
+.social-item:hover{border-color:var(--gold);color:var(--gold)}
+.social-ic{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gold-dim);border:1px solid rgba(201,169,110,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;color:var(--gold);flex-shrink:0;
+}
+.social-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.soft-skills{margin-top:2rem}
+.soft-title{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem}
+.soft-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.soft-tag{font-size:12px;padding:4px 12px;border:1px solid rgba(201,169,110,.18);color:var(--soft)}
+
+/* ── FOOTER ── */
+footer{
+  padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--muted);letter-spacing:.05em;
+}
+footer span{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1rem}
+
+@media(max-width:720px){
+  nav{padding:.9rem 1.4rem}.nav-links{gap:1rem}
+  #hero,section{padding:3rem 1.4rem}
+  .about-grid,.contact-layout,.ach-grid,.projects-grid,.skills-grid{grid-template-columns:1fr;gap:1.5rem}
+  .hero-cgpa{display:none}
+  footer{flex-direction:column;gap:.4rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Bathini <em>Sahithi</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">AI & Data Science Engineer</p>
+  <h1 class="hero-name">Bathini<br/><strong>Sahithi</strong></h1>
+  <p class="hero-role">B.Tech – Artificial Intelligence & Data Science</p>
+  <p class="hero-loc">📍 <span>Hyderabad, India</span> &nbsp;·&nbsp; Stanley College of Engineering & Technology for Women</p>
+  <p class="hero-desc">
+    Passionate about building end-to-end AI/ML solutions — from data preprocessing and model training to interactive, user-facing applications. Driven by data-driven insights and generative AI to solve real-world problems.
+  </p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn-primary">View Projects →</a>
+    <a href="mailto:sahithibathini01@gmail.com" class="btn-ghost">Get in Touch</a>
+  </div>
+  <div class="hero-cgpa">
+    <div class="hero-cgpa-num">8.6</div>
+    <div class="hero-cgpa-label">Current<br/>CGPA</div>
+  </div>
+</section>
+
+<!-- ABOUT & EDUCATION -->
+<section id="about">
+  <p class="sec-label">01 — About</p>
+  <h2 class="sec-title">Turning data into <em>intelligence</em></h2>
+  <div class="about-grid">
+    <div>
+      <p class="about-bio">
+        I'm a B.Tech student in AI & Data Science with hands-on experience in Machine Learning, Predictive Modeling, and Full-Stack AI applications. Proficient in Python, Scikit-learn, TensorFlow, and React.js — I love bridging the gap between research and real-world deployment.
+      </p>
+      <p class="about-bio">
+        Beyond academics, I've participated in national hackathons, won project expos, and earned certifications from IBM, Google, and Cisco. I'm always building, always learning.
+      </p>
+      <div class="badge-row">
+        <span class="badge">Machine Learning</span>
+        <span class="badge">Generative AI</span>
+        <span class="badge">NLP</span>
+        <span class="badge">Full-Stack AI Apps</span>
+        <span class="badge">Federated Learning</span>
+        <span class="badge">Data Visualization</span>
+      </div>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+        <div style="text-align:center;padding:.8rem 1.2rem;background:var(--card);border:1px solid rgba(201,169,110,.15)">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">4+</div>
+          <div style="font-size:11px;color:var(--muted);letter-spacing:.04em">Projects</div>
+        </div>
+        <div style="text-align:center;padding:.8rem 1.2rem;background:var(--card);border:1px solid rgba(201,169,110,.15)">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">5</div>
+          <div style="font-size:11px;color:var(--muted);letter-spacing:.04em">Certifications</div>
+        </div>
+        <div style="text-align:center;padding:.8rem 1.2rem;background:var(--card);border:1px solid rgba(201,169,110,.15)">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">2</div>
+          <div style="font-size:11px;color:var(--muted);letter-spacing:.04em">Prize Wins</div>
+        </div>
+        <div style="text-align:center;padding:.8rem 1.2rem;background:var(--card);border:1px solid rgba(201,169,110,.15)">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold)">9.8</div>
+          <div style="font-size:11px;color:var(--muted);letter-spacing:.04em">SSC GPA</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500">Education</p>
+      <div class="edu-card">
+        <div class="edu-gpa">8.6</div>
+        <div class="edu-degree">B.Tech – Artificial Intelligence & Data Science</div>
+        <div class="edu-school">Stanley College of Engineering & Technology for Women</div>
+        <div class="edu-meta">Hyderabad &nbsp;·&nbsp; 2023 – Present</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-gpa">8.0</div>
+        <div class="edu-degree">Intermediate – MPC</div>
+        <div class="edu-school">Sarath Junior College</div>
+        <div class="edu-meta">Hyderabad &nbsp;·&nbsp; 2021 – 2023</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-gpa">9.8</div>
+        <div class="edu-degree">Secondary School Certificate (SSC)</div>
+        <div class="edu-school">St. Anthony's High School</div>
+        <div class="edu-meta">Hyderabad &nbsp;·&nbsp; 2020 – 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="sec-label">02 — Projects</p>
+  <h2 class="sec-title">Selected <em>work</em></h2>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <span class="proj-tag">Full-Stack AI</span>
+      <h3 class="proj-title">StudySprout – AI Study Assistant</h3>
+      <p class="proj-desc">Full-stack web app helping students manage notes, generate summaries, practice quizzes, and chat with an AI-style assistant. Features dark/light mode, local storage persistence, and real-time UI.</p>
+      <div class="tech-row">
+        <span class="tech">React.js</span><span class="tech">TypeScript</span>
+        <span class="tech">Tailwind CSS</span><span class="tech">Vite</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-tag rose">Recommender System</span>
+      <h3 class="proj-title">Smart Diet Recommendation System</h3>
+      <p class="proj-desc">AI-based personalized diet planner using BMI, activity level, and health goals. Applied collaborative filtering and rule-based logic for tailored plan generation.</p>
+      <div class="tech-row">
+        <span class="tech">Python</span><span class="tech">Scikit-learn</span>
+        <span class="tech">Collaborative Filtering</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-tag gold">Machine Learning</span>
+      <h3 class="proj-title">Diabetes Prediction – SVM Classifier</h3>
+      <p class="proj-desc">Binary SVM classifier for diabetes risk prediction from PIMA clinical dataset. Includes data preprocessing, feature scaling, and cross-validation achieving strong accuracy metrics.</p>
+      <div class="tech-row">
+        <span class="tech">Python</span><span class="tech">Scikit-learn</span>
+        <span class="tech">SVM</span><span class="tech">PIMA Dataset</span>
+      </div>
+    </div>
+    <div class="proj-card">
+      <span class="proj-tag">Regression</span>
+      <h3 class="proj-title">Car Price Prediction – Random Forest</h3>
+      <p class="proj-desc">End-to-end ML pipeline predicting used car resale prices. Conducted EDA, feature engineering, hyperparameter tuning, and evaluation using MAE/RMSE.</p>
+      <div class="tech-row">
+        <span class="tech">Python</span><span class="tech">Random Forest</span>
+        <span class="tech">EDA</span><span class="tech">MAE/RMSE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="sec-label">03 — Skills</p>
+  <h2 class="sec-title">Tools of the <em>trade</em></h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <p class="skill-group-title">Languages</p>
+      <div class="skill-row"><span>Python</span><div class="bar-wrap"><div class="bar" style="width:95%"></div></div></div>
+      <div class="skill-row"><span>SQL & DBMS</span><div class="bar-wrap"><div class="bar" style="width:82%"></div></div></div>
+      <div class="skill-row"><span>Java</span><div class="bar-wrap"><div class="bar" style="width:70%"></div></div></div>
+      <div class="skill-row"><span>C</span><div class="bar-wrap"><div class="bar" style="width:65%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">ML / AI</p>
+      <div class="skill-row"><span>Scikit-learn</span><div class="bar-wrap"><div class="bar" style="width:90%"></div></div></div>
+      <div class="skill-row"><span>TensorFlow</span><div class="bar-wrap"><div class="bar" style="width:80%"></div></div></div>
+      <div class="skill-row"><span>NLP</span><div class="bar-wrap"><div class="bar" style="width:75%"></div></div></div>
+      <div class="skill-row"><span>Generative AI</span><div class="bar-wrap"><div class="bar" style="width:72%"></div></div></div>
+      <div class="skill-row"><span>Federated Learning</span><div class="bar-wrap"><div class="bar" style="width:65%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Frontend & Tools</p>
+      <div class="skill-row"><span>React.js</span><div class="bar-wrap"><div class="bar" style="width:85%"></div></div></div>
+      <div class="skill-row"><span>Tailwind CSS</span><div class="bar-wrap"><div class="bar" style="width:82%"></div></div></div>
+      <div class="skill-row"><span>Power BI</span><div class="bar-wrap"><div class="bar" style="width:75%"></div></div></div>
+      <div class="skill-row"><span>Git & GitHub</span><div class="bar-wrap"><div class="bar" style="width:88%"></div></div></div>
+      <div class="skill-row"><span>Pandas / NumPy</span><div class="bar-wrap"><div class="bar" style="width:92%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS & CERTS -->
+<section id="achievements">
+  <p class="sec-label">04 — Achievements</p>
+  <h2 class="sec-title">Recognition & <em>certifications</em></h2>
+  <div class="ach-grid" style="margin-bottom:2.5rem">
+    <div class="ach-card">
+      <div class="ach-icon">🥈</div>
+      <div><div class="ach-title">2nd Prize – Innovista Project Expo</div><div class="ach-sub">Technical project showcase competition</div></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🎨</div>
+      <div><div class="ach-title">2nd Prize – Logo Designing Competition</div><div class="ach-sub">Creative & design aptitude</div></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🇮🇳</div>
+      <div><div class="ach-title">Smart India Hackathon (SIH)</div><div class="ach-sub">National-level government-backed hackathon participant</div></div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🤖</div>
+      <div><div class="ach-title">GenAI Forge – SmartBridge</div><div class="ach-sub">Generative AI industry challenge participant</div></div>
+    </div>
+  </div>
+  <div class="cert-list">
+    <div class="cert-item"><div class="cert-dot"></div><span class="cert-name">Artificial Intelligence Fundamentals</span><span class="cert-issuer">IBM SkillsBuild</span></div>
+    <div class="cert-item"><div class="cert-dot"></div><span class="cert-name">Introduction to Generative AI</span><span class="cert-issuer">Google Cloud</span></div>
+    <div class="cert-item"><div class="cert-dot"></div><span class="cert-name">Introduction to Cyber Security</span><span class="cert-issuer">Cisco Networking Academy</span></div>
+    <div class="cert-item"><div class="cert-dot"></div><span class="cert-name">Introduction to Data Science</span><span class="cert-issuer">Infosys Springboard</span></div>
+    <div class="cert-item"><div class="cert-dot"></div><span class="cert-name">Java Programming</span><span class="cert-issuer">Udemy</span></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="sec-label">05 — Contact</p>
+  <h2 class="sec-title">Let's <em>connect</em></h2>
+  <div class="contact-layout">
+    <div>
+      <p class="contact-intro">
+        I'm open to internship opportunities, collaborative AI/ML projects, and research initiatives. Whether you have a dataset challenge or an exciting AI idea — I'd love to hear from you.
+      </p>
+      <div class="social-list">
+        <a href="mailto:sahithibathini01@gmail.com" class="social-item">
+          <div class="social-ic">@</div>
+          <div><div>Email</div><div class="social-sub">sahithibathini01@gmail.com</div></div>
+        </a>
+        <a href="https://github.com/sahithibathini" class="social-item" target="_blank">
+          <div class="social-ic">GH</div>
+          <div><div>GitHub</div><div class="social-sub">github.com/sahithibathini</div></div>
+        </a>
+        <a href="https://linkedin.com/in/sahithibathini" class="social-item" target="_blank">
+          <div class="social-ic">in</div>
+          <div><div>LinkedIn</div><div class="social-sub">linkedin.com/in/sahithibathini</div></div>
+        </a>
+        <div class="social-item" style="cursor:default">
+          <div class="social-ic">📍</div>
+          <div><div>Location</div><div class="social-sub">Hyderabad, India</div></div>
+        </div>
+      </div>
+      <div class="soft-skills">
+        <p class="soft-title">Soft Skills</p>
+        <div class="soft-row">
+          <span class="soft-tag">Problem Solving</span>
+          <span class="soft-tag">Analytical Thinking</span>
+          <span class="soft-tag">Team Collaboration</span>
+          <span class="soft-tag">Time Management</span>
+          <span class="soft-tag">Adaptability</span>
+          <span class="soft-tag">Quick Learning</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500">Languages I speak</p>
+      <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:var(--card);border:1px solid rgba(201,169,110,.1)">
+          <span style="font-size:13px;color:var(--soft)">English</span>
+          <span style="font-size:11px;color:var(--gold)">Professional</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:var(--card);border:1px solid rgba(201,169,110,.1)">
+          <span style="font-size:13px;color:var(--soft)">Telugu</span>
+          <span style="font-size:11px;color:var(--gold)">Native</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:var(--card);border:1px solid rgba(201,169,110,.1)">
+          <span style="font-size:13px;color:var(--soft)">Hindi</span>
+          <span style="font-size:11px;color:var(--gold)">Conversational</span>
+        </div>
+      </div>
+      <p style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500">Internship</p>
+      <div style="background:var(--card);border:1px solid rgba(201,169,110,.12);padding:1.2rem 1.4rem;position:relative">
+        <div style="position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--teal);opacity:.6"></div>
+        <div style="font-size:14px;font-weight:500;color:var(--text);margin-bottom:.2rem">Swetcha Internship</div>
+        <div style="font-size:12px;color:var(--teal);margin-bottom:.3rem">Open-Source Software Development · 2024</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.7">Collaborative coding, Git/GitHub workflows, code review, agile methodologies, and real-world feature delivery.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Bathini Sahithi</span>
+  <p>AI & Data Science · Hyderabad, India</p>
+  <p>© 2025</p>
+</footer>
+
+</body>
+</html>
